@@ -2,18 +2,30 @@ import Appointment from "../models/Appointment.js";
 import User from "../models/User.js";
 
 export const getReceptionistDashboard = async (req, res) => {
-  const [totalAppointments, pendingAppointments, approvedAppointments, totalDoctors] = await Promise.all([
+  const [totalAppointments, scheduledAppointments, completedAppointments, totalDoctors] = await Promise.all([
     Appointment.countDocuments(),
-    Appointment.countDocuments({ status: "Pending" }),
-    Appointment.countDocuments({ status: "Approved" }),
+    Appointment.countDocuments({ status: { $in: ["Scheduled", "Pending", "Approved"] } }),
+    Appointment.countDocuments({ status: "Completed" }),
     User.countDocuments({ role: "doctor" })
   ]);
-  res.json({ totalAppointments, pendingAppointments, approvedAppointments, totalDoctors });
+  res.json({
+    totalAppointments,
+    pendingAppointments: scheduledAppointments,
+    approvedAppointments: completedAppointments,
+    scheduledAppointments,
+    completedAppointments,
+    totalDoctors
+  });
 };
 
 export const getReceptionistAppointments = async (req, res) => {
   const { search = "", status = "" } = req.query;
-  const query = status ? { status } : {};
+  const query =
+    status === "Scheduled"
+      ? { status: { $in: ["Scheduled", "Pending", "Approved"] } }
+      : status
+        ? { status }
+        : {};
   const appointments = await Appointment.find(query).populate("doctor", "name specialization").sort("-createdAt");
   const normalized = search.toLowerCase();
   const filtered = normalized

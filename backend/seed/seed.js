@@ -79,7 +79,7 @@ await Appointment.create([
     appointmentDate: future,
     appointmentTime: "09:30",
     reason: "Chest pain consultation",
-    status: "Pending"
+    status: "Scheduled"
   },
   {
     referenceNumber: "ABC-SEED-1002",
@@ -90,7 +90,7 @@ await Appointment.create([
     appointmentDate: futureTwo,
     appointmentTime: "11:00",
     reason: "Child fever follow-up",
-    status: "Approved"
+    status: "Scheduled"
   },
   {
     referenceNumber: "ABC-SEED-1003",

@@ -8,6 +8,7 @@ import AdminLogin from "./pages/AdminLogin";
 import AppointmentStatus from "./pages/AppointmentStatus";
 import BookAppointment from "./pages/BookAppointment";
 import DoctorAppointments from "./pages/DoctorAppointments";
+import DoctorAppointmentHistory from "./pages/DoctorAppointmentHistory";
 import DoctorDashboard from "./pages/DoctorDashboard";
 import DoctorLogin from "./pages/DoctorLogin";
 import EditDoctor from "./pages/EditDoctor";
@@ -44,6 +45,7 @@ const App = () => (
     <Route element={<ProtectedRoute role="doctor" />}>
       <Route path="/doctor/dashboard" element={<DoctorDashboard />} />
       <Route path="/doctor/appointments" element={<DoctorAppointments />} />
+      <Route path="/doctor/history" element={<DoctorAppointmentHistory />} />
     </Route>
 
     <Route element={<ProtectedRoute role="receptionist" />}>

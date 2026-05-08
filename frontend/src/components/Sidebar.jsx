@@ -1,5 +1,6 @@
 import {
   CalendarCheck,
+  History,
   LayoutDashboard,
   LogOut,
   Stethoscope,
@@ -19,7 +20,8 @@ const links = {
   ],
   doctor: [
     { to: "/doctor/dashboard", label: "Dashboard", icon: LayoutDashboard },
-    { to: "/doctor/appointments", label: "Appointments", icon: CalendarCheck }
+    { to: "/doctor/appointments", label: "Appointments", icon: CalendarCheck },
+    { to: "/doctor/history", label: "History", icon: History }
   ],
   receptionist: [
     { to: "/receptionist/dashboard", label: "Dashboard", icon: LayoutDashboard },

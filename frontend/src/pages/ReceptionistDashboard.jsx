@@ -15,8 +15,8 @@ const ReceptionistDashboard = () => {
       {!data ? <LoadingSpinner /> : (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <DashboardCard title="Appointments" value={data.totalAppointments} icon={CalendarCheck} />
-          <DashboardCard title="Pending" value={data.pendingAppointments} icon={Clock} tone="amber" />
-          <DashboardCard title="Approved" value={data.approvedAppointments} icon={CalendarCheck} tone="emerald" />
+          <DashboardCard title="Scheduled" value={data.scheduledAppointments ?? data.pendingAppointments} icon={Clock} tone="emerald" />
+          <DashboardCard title="Completed" value={data.completedAppointments ?? data.approvedAppointments} icon={CalendarCheck} tone="sky" />
           <DashboardCard title="Doctors" value={data.totalDoctors} icon={Stethoscope} tone="sky" />
         </div>
       )}

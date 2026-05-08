@@ -72,6 +72,6 @@ export const appointmentRules = [
 
 export const appointmentStatusRules = [
   body("status")
-    .isIn(["Pending", "Approved", "Rejected", "Completed"])
+    .isIn(["Scheduled", "Rejected"])
     .withMessage("Invalid appointment status")
 ];

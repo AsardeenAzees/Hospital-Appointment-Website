@@ -4,16 +4,24 @@ import User from "../models/User.js";
 const withoutPassword = "-password";
 
 export const getDashboard = async (req, res) => {
-  const [totalDoctors, totalReceptionists, totalAppointments, pendingAppointments, approvedAppointments] =
+  const [totalDoctors, totalReceptionists, totalAppointments, scheduledAppointments, completedAppointments] =
     await Promise.all([
       User.countDocuments({ role: "doctor" }),
       User.countDocuments({ role: "receptionist" }),
       Appointment.countDocuments(),
-      Appointment.countDocuments({ status: "Pending" }),
-      Appointment.countDocuments({ status: "Approved" })
+      Appointment.countDocuments({ status: { $in: ["Scheduled", "Pending", "Approved"] } }),
+      Appointment.countDocuments({ status: "Completed" })
     ]);
 
-  res.json({ totalDoctors, totalReceptionists, totalAppointments, pendingAppointments, approvedAppointments });
+  res.json({
+    totalDoctors,
+    totalReceptionists,
+    totalAppointments,
+    pendingAppointments: scheduledAppointments,
+    approvedAppointments: completedAppointments,
+    scheduledAppointments,
+    completedAppointments
+  });
 };
 
 const createStaff = (role) => async (req, res) => {
@@ -73,21 +81,36 @@ export const updateReceptionist = updateStaff("receptionist");
 export const deleteReceptionist = deleteStaff("receptionist");
 
 export const listAppointments = async (req, res) => {
-  const query = req.query.status ? { status: req.query.status } : {};
+  const query =
+    req.query.status === "Scheduled"
+      ? { status: { $in: ["Scheduled", "Pending", "Approved"] } }
+      : req.query.status
+        ? { status: req.query.status }
+        : {};
   const appointments = await Appointment.find(query).populate("doctor", "name specialization").sort("-createdAt");
   res.json(appointments);
 };
 
 export const updateAppointmentStatus = async (req, res) => {
   const { status } = req.body;
-  if (!["Pending", "Approved", "Rejected", "Completed"].includes(status)) {
+  if (!["Scheduled", "Rejected"].includes(status)) {
     return res.status(400).json({ message: "Invalid appointment status" });
   }
-  const appointment = await Appointment.findByIdAndUpdate(req.params.id, { status }, { new: true }).populate(
-    "doctor",
-    "name specialization"
-  );
+  const appointment = await Appointment.findById(req.params.id);
   if (!appointment) return res.status(404).json({ message: "Appointment not found" });
+  if (appointment.status === "Completed") {
+    return res.status(400).json({ message: "Completed appointments cannot be changed" });
+  }
+  if (status === "Scheduled" && appointment.status !== "Rejected") {
+    return res.status(400).json({ message: "Only rejected appointments can be approved" });
+  }
+  if (status === "Rejected" && !["Scheduled", "Pending", "Approved"].includes(appointment.status)) {
+    return res.status(400).json({ message: "Only scheduled appointments can be rejected" });
+  }
+
+  appointment.status = status;
+  await appointment.save();
+  await appointment.populate("doctor", "name specialization");
   res.json(appointment);
 };
 

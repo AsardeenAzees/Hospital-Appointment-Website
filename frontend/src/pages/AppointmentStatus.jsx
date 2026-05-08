@@ -2,7 +2,7 @@ import { useState } from "react";
 import api from "../api/axios";
 import Alert from "../components/Alert";
 import Navbar from "../components/Navbar";
-import { formatDate, formatTime, getError, statusClass } from "../utils";
+import { formatDate, formatTime, getError, statusClass, statusLabel } from "../utils";
 
 const AppointmentStatus = () => {
   const [term, setTerm] = useState("");
@@ -46,7 +46,7 @@ const AppointmentStatus = () => {
                   <p className="text-sm font-semibold text-slate-500">{item.referenceNumber}</p>
                   <h2 className="text-xl font-bold text-slate-900">{item.patientName}</h2>
                 </div>
-                <span className={`h-fit rounded-full px-3 py-1 text-xs font-bold ${statusClass(item.status)}`}>{item.status}</span>
+                <span className={`h-fit rounded-full px-3 py-1 text-xs font-bold ${statusClass(item.status)}`}>{statusLabel(item.status)}</span>
               </div>
               <div className="mt-4 grid gap-2 text-sm text-slate-600 md:grid-cols-2">
                 <p><b>Doctor:</b> {item.doctor?.name}</p>

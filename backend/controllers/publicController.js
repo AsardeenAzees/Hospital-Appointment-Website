@@ -22,7 +22,7 @@ export const createAppointment = async (req, res) => {
     appointmentDate,
     appointmentTime,
     reason,
-    status: "Pending"
+    status: "Scheduled"
   });
 
   const populated = await appointment.populate("doctor", "name specialization");

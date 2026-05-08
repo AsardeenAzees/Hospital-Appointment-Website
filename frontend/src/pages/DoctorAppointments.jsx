@@ -5,12 +5,18 @@ import Alert from "../components/Alert";
 import AppLayout from "../components/AppLayout";
 import LoadingSpinner from "../components/LoadingSpinner";
 import PageHeader from "../components/PageHeader";
-import { formatDate, formatTime, getError, statusClass } from "../utils";
+import { formatDate, formatTime, getError, statusClass, statusLabel } from "../utils";
 
 const DoctorAppointments = () => {
   const [items, setItems] = useState(null);
   const [error, setError] = useState("");
-  const load = () => api.get("/doctor/appointments").then((res) => setItems(res.data)).catch((err) => setError(getError(err)));
+  const load = () =>
+    api
+      .get("/doctor/appointments")
+      .then((res) =>
+        setItems(res.data.filter((appointment) => !["Rejected", "Completed"].includes(appointment.status)))
+      )
+      .catch((err) => setError(getError(err)));
   useEffect(() => {
     load();
   }, []);
@@ -34,7 +40,7 @@ const DoctorAppointments = () => {
                   <h2 className="text-xl font-bold text-slate-900">{item.patientName}</h2>
                   <p className="text-sm text-slate-600">{item.patientEmail} | {item.patientPhone}</p>
                 </div>
-                <span className={`h-fit rounded-full px-3 py-1 text-xs font-bold ${statusClass(item.status)}`}>{item.status}</span>
+                <span className={`h-fit rounded-full px-3 py-1 text-xs font-bold ${statusClass(item.status)}`}>{statusLabel(item.status)}</span>
               </div>
               <div className="mt-4 grid gap-2 text-sm text-slate-600 md:grid-cols-3">
                 <p><b>Date:</b> {formatDate(item.appointmentDate)}</p><p><b>Time:</b> {formatTime(item.appointmentTime)}</p><p><b>Reason:</b> {item.reason}</p>

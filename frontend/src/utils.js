@@ -6,12 +6,18 @@ export const getError = (error) =>
 
 export const statusClass = (status) => {
   const map = {
-    Pending: "bg-amber-50 text-amber-700",
+    Scheduled: "bg-emerald-50 text-emerald-700",
+    Pending: "bg-emerald-50 text-emerald-700",
     Approved: "bg-emerald-50 text-emerald-700",
     Rejected: "bg-rose-50 text-rose-700",
     Completed: "bg-sky-50 text-sky-700"
   };
   return map[status] || "bg-slate-100 text-slate-700";
+};
+
+export const statusLabel = (status) => {
+  if (status === "Pending" || status === "Approved") return "Scheduled";
+  return status || "Scheduled";
 };
 
 export const todayInput = () => new Date().toISOString().split("T")[0];

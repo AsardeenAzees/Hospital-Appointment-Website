@@ -12,8 +12,8 @@ const appointmentSchema = new mongoose.Schema(
     reason: { type: String, required: true, trim: true },
     status: {
       type: String,
-      enum: ["Pending", "Approved", "Rejected", "Completed"],
-      default: "Pending"
+      enum: ["Scheduled", "Pending", "Approved", "Rejected", "Completed"],
+      default: "Scheduled"
     }
   },
   { timestamps: true }

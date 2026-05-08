@@ -17,8 +17,8 @@ const AdminDashboard = () => {
           <DashboardCard title="Total doctors" value={data.totalDoctors} icon={Stethoscope} />
           <DashboardCard title="Receptionists" value={data.totalReceptionists} icon={Users} tone="sky" />
           <DashboardCard title="Appointments" value={data.totalAppointments} icon={CalendarCheck} tone="teal" />
-          <DashboardCard title="Pending" value={data.pendingAppointments} icon={Clock} tone="amber" />
-          <DashboardCard title="Approved" value={data.approvedAppointments} icon={CheckCircle2} tone="emerald" />
+          <DashboardCard title="Scheduled" value={data.scheduledAppointments ?? data.pendingAppointments} icon={Clock} tone="emerald" />
+          <DashboardCard title="Completed" value={data.completedAppointments ?? data.approvedAppointments} icon={CheckCircle2} tone="sky" />
         </div>
       )}
     </AppLayout>
