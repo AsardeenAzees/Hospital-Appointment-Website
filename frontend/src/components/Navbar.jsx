@@ -1,0 +1,40 @@
+import { CalendarDays, Home, LogOut, Menu, Stethoscope } from "lucide-react";
+import { Link, NavLink } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
+
+const Navbar = ({ onMenu }) => {
+  const { user, logout } = useAuth();
+  return (
+    <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 lg:px-6">
+        <Link to="/" className="flex items-center gap-3">
+          <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-hospital-600 text-white">
+            <Stethoscope size={22} />
+          </span>
+          <span className="leading-tight">
+            <span className="block text-base font-bold text-slate-900">ABC Hospital</span>
+            <span className="block text-xs font-semibold text-hospital-700">Virtual Appointments</span>
+          </span>
+        </Link>
+        <nav className="hidden items-center gap-2 md:flex">
+          <NavLink to="/" className="btn-secondary px-3">
+            <Home size={16} /> Home
+          </NavLink>
+          <NavLink to="/book-appointment" className="btn-primary px-3">
+            <CalendarDays size={16} /> Book Appointment
+          </NavLink>
+          {user && (
+            <button className="btn-secondary px-3" onClick={logout}>
+              <LogOut size={16} /> Logout
+            </button>
+          )}
+        </nav>
+        <button className="btn-secondary md:hidden" onClick={onMenu} aria-label="Open menu">
+          <Menu size={18} />
+        </button>
+      </div>
+    </header>
+  );
+};
+
+export default Navbar;
