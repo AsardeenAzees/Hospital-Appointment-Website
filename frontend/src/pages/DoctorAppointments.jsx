@@ -11,7 +11,9 @@ const DoctorAppointments = () => {
   const [items, setItems] = useState(null);
   const [error, setError] = useState("");
   const load = () => api.get("/doctor/appointments").then((res) => setItems(res.data)).catch((err) => setError(getError(err)));
-  useEffect(load, []);
+  useEffect(() => {
+    load();
+  }, []);
 
   const complete = async (id) => {
     await api.put(`/doctor/appointments/${id}/complete`);

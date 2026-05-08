@@ -14,7 +14,9 @@ const AdminAppointments = () => {
   const [status, setStatus] = useState("");
   const [error, setError] = useState("");
   const load = () => api.get("/admin/appointments", { params: { status: status || undefined } }).then((res) => setItems(res.data)).catch((err) => setError(getError(err)));
-  useEffect(load, [status]);
+  useEffect(() => {
+    load();
+  }, [status]);
 
   const setAppointmentStatus = async (id, nextStatus) => {
     await api.put(`/admin/appointments/${id}/status`, { status: nextStatus });

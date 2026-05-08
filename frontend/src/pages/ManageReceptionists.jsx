@@ -12,7 +12,9 @@ const ManageReceptionists = () => {
   const [items, setItems] = useState(null);
   const [error, setError] = useState("");
   const load = () => api.get("/admin/receptionists").then((res) => setItems(res.data)).catch((err) => setError(getError(err)));
-  useEffect(load, []);
+  useEffect(() => {
+    load();
+  }, []);
 
   const remove = async (id) => {
     if (!confirm("Delete this receptionist?")) return;
