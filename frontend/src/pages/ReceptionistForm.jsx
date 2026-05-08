@@ -4,7 +4,7 @@ import api from "../api/axios";
 import Alert from "../components/Alert";
 import AppLayout from "../components/AppLayout";
 import PageHeader from "../components/PageHeader";
-import { getError } from "../utils";
+import { getError, isValidEmail, isValidPhone } from "../utils";
 
 const empty = { name: "", email: "", phone: "", password: "" };
 
@@ -21,6 +21,26 @@ const ReceptionistForm = ({ edit = false }) => {
   const submit = async (event) => {
     event.preventDefault();
     setError("");
+    if (!form.name.trim()) {
+      setError("Full name is required");
+      return;
+    }
+    if (!isValidEmail(form.email)) {
+      setError("Please enter a valid email address");
+      return;
+    }
+    if (!isValidPhone(form.phone)) {
+      setError("Please enter a valid phone number");
+      return;
+    }
+    if (!edit && form.password.length < 6) {
+      setError("Password must be at least 6 characters");
+      return;
+    }
+    if (edit && form.password && form.password.length < 6) {
+      setError("Password must be at least 6 characters");
+      return;
+    }
     try {
       const payload = { ...form };
       if (edit && !payload.password) delete payload.password;

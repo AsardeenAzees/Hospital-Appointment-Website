@@ -5,7 +5,7 @@ import Alert from "../components/Alert";
 import AppLayout from "../components/AppLayout";
 import LoadingSpinner from "../components/LoadingSpinner";
 import PageHeader from "../components/PageHeader";
-import { formatDate, getError, statusClass } from "../utils";
+import { formatDate, formatTime, getError, statusClass } from "../utils";
 
 const statuses = ["", "Pending", "Approved", "Rejected", "Completed"];
 
@@ -19,6 +19,10 @@ const AdminAppointments = () => {
   }, [status]);
 
   const setAppointmentStatus = async (id, nextStatus) => {
+    if (!["Pending", "Approved", "Rejected", "Completed"].includes(nextStatus)) {
+      setError("Invalid appointment status");
+      return;
+    }
     await api.put(`/admin/appointments/${id}/status`, { status: nextStatus });
     load();
   };
@@ -38,7 +42,7 @@ const AdminAppointments = () => {
             <thead><tr><th>Reference</th><th>Patient</th><th>Phone</th><th>Doctor</th><th>Date</th><th>Time</th><th>Reason</th><th>Status</th><th>Actions</th></tr></thead>
             <tbody>{items.map((item) => (
               <tr key={item._id}>
-                <td>{item.referenceNumber}</td><td>{item.patientName}<br /><span className="text-xs text-slate-500">{item.patientEmail}</span></td><td>{item.patientPhone}</td><td>{item.doctor?.name}</td><td>{formatDate(item.appointmentDate)}</td><td>{item.appointmentTime}</td><td>{item.reason}</td>
+                <td>{item.referenceNumber}</td><td>{item.patientName}<br /><span className="text-xs text-slate-500">{item.patientEmail}</span></td><td>{item.patientPhone}</td><td>{item.doctor?.name}</td><td>{formatDate(item.appointmentDate)}</td><td>{formatTime(item.appointmentTime)}</td><td>{item.reason}</td>
                 <td><span className={`rounded-full px-3 py-1 text-xs font-bold ${statusClass(item.status)}`}>{item.status}</span></td>
                 <td><div className="flex flex-wrap gap-2"><button className="btn-secondary px-3 py-2" onClick={() => setAppointmentStatus(item._id, "Approved")}>Approve</button><button className="btn-secondary px-3 py-2" onClick={() => setAppointmentStatus(item._id, "Rejected")}>Reject</button><button className="btn-danger" onClick={() => remove(item._id)}><Trash2 size={15} /></button></div></td>
               </tr>

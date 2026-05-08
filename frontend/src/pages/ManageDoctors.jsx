@@ -6,7 +6,7 @@ import Alert from "../components/Alert";
 import AppLayout from "../components/AppLayout";
 import LoadingSpinner from "../components/LoadingSpinner";
 import PageHeader from "../components/PageHeader";
-import { getError } from "../utils";
+import { formatDoctorAvailability, getError } from "../utils";
 
 const ManageDoctors = () => {
   const [items, setItems] = useState(null);
@@ -33,7 +33,7 @@ const ManageDoctors = () => {
             <tbody>{items.map((doctor) => (
               <tr key={doctor._id}>
                 <td>{doctor.name}</td><td>{doctor.email}</td><td>{doctor.phone}</td><td>{doctor.specialization}</td>
-                <td>{doctor.availableDays?.join(", ")}</td><td>{doctor.availableTime}</td>
+                <td>{doctor.availableDays?.join(", ")}</td><td>{formatDoctorAvailability(doctor)}</td>
                 <td><div className="flex gap-2"><Link className="btn-secondary px-3 py-2" to={`/admin/doctors/${doctor._id}/edit`}><Edit size={15} /></Link><button className="btn-danger" onClick={() => remove(doctor._id)}><Trash2 size={15} /></button></div></td>
               </tr>
             ))}</tbody>

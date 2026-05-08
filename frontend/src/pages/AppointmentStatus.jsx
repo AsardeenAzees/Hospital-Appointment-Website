@@ -2,7 +2,7 @@ import { useState } from "react";
 import api from "../api/axios";
 import Alert from "../components/Alert";
 import Navbar from "../components/Navbar";
-import { formatDate, getError, statusClass } from "../utils";
+import { formatDate, formatTime, getError, statusClass } from "../utils";
 
 const AppointmentStatus = () => {
   const [term, setTerm] = useState("");
@@ -13,6 +13,10 @@ const AppointmentStatus = () => {
     event.preventDefault();
     setError("");
     setItems([]);
+    if (!term.trim()) {
+      setError("Enter a phone number or appointment reference number");
+      return;
+    }
     try {
       const { data } = await api.get(`/appointments/status/${encodeURIComponent(term)}`);
       setItems(data);
@@ -47,7 +51,7 @@ const AppointmentStatus = () => {
               <div className="mt-4 grid gap-2 text-sm text-slate-600 md:grid-cols-2">
                 <p><b>Doctor:</b> {item.doctor?.name}</p>
                 <p><b>Date:</b> {formatDate(item.appointmentDate)}</p>
-                <p><b>Time:</b> {item.appointmentTime}</p>
+                <p><b>Time:</b> {formatTime(item.appointmentTime)}</p>
                 <p><b>Reason:</b> {item.reason}</p>
               </div>
             </div>

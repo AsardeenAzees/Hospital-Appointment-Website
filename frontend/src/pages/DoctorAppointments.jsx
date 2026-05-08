@@ -5,7 +5,7 @@ import Alert from "../components/Alert";
 import AppLayout from "../components/AppLayout";
 import LoadingSpinner from "../components/LoadingSpinner";
 import PageHeader from "../components/PageHeader";
-import { formatDate, getError, statusClass } from "../utils";
+import { formatDate, formatTime, getError, statusClass } from "../utils";
 
 const DoctorAppointments = () => {
   const [items, setItems] = useState(null);
@@ -37,7 +37,7 @@ const DoctorAppointments = () => {
                 <span className={`h-fit rounded-full px-3 py-1 text-xs font-bold ${statusClass(item.status)}`}>{item.status}</span>
               </div>
               <div className="mt-4 grid gap-2 text-sm text-slate-600 md:grid-cols-3">
-                <p><b>Date:</b> {formatDate(item.appointmentDate)}</p><p><b>Time:</b> {item.appointmentTime}</p><p><b>Reason:</b> {item.reason}</p>
+                <p><b>Date:</b> {formatDate(item.appointmentDate)}</p><p><b>Time:</b> {formatTime(item.appointmentTime)}</p><p><b>Reason:</b> {item.reason}</p>
               </div>
               {item.status !== "Completed" && <button className="btn-primary mt-4" onClick={() => complete(item._id)}><CheckCircle2 size={16} /> Mark Completed</button>}
             </div>

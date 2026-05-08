@@ -27,7 +27,8 @@ const doctors = await User.create([
     role: "doctor",
     specialization: "Cardiology",
     availableDays: ["Monday", "Wednesday", "Friday"],
-    availableTime: "09:00 AM - 01:00 PM"
+    availableStartTime: "09:00",
+    availableEndTime: "13:00"
   },
   {
     name: "Dr. Sarah Fernando",
@@ -37,7 +38,8 @@ const doctors = await User.create([
     role: "doctor",
     specialization: "Pediatrics",
     availableDays: ["Tuesday", "Thursday"],
-    availableTime: "10:00 AM - 03:00 PM"
+    availableStartTime: "10:00",
+    availableEndTime: "15:00"
   },
   {
     name: "Dr. Kamal Silva",
@@ -47,7 +49,8 @@ const doctors = await User.create([
     role: "doctor",
     specialization: "Dermatology",
     availableDays: ["Monday", "Thursday", "Saturday"],
-    availableTime: "02:00 PM - 06:00 PM"
+    availableStartTime: "14:00",
+    availableEndTime: "18:00"
   }
 ]);
 

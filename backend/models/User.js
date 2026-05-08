@@ -10,10 +10,19 @@ const userSchema = new mongoose.Schema(
     role: { type: String, enum: ["admin", "doctor", "receptionist"], required: true },
     specialization: { type: String, trim: true },
     availableDays: [{ type: String, trim: true }],
+    availableStartTime: { type: String, trim: true },
+    availableEndTime: { type: String, trim: true },
     availableTime: { type: String, trim: true }
   },
   { timestamps: true }
 );
+
+userSchema.pre("save", function syncAvailableTime(next) {
+  if (this.role === "doctor" && this.availableStartTime && this.availableEndTime) {
+    this.availableTime = `${this.availableStartTime} - ${this.availableEndTime}`;
+  }
+  next();
+});
 
 userSchema.pre("save", async function hashPassword(next) {
   if (!this.isModified("password")) return next();

@@ -4,10 +4,19 @@ import api from "../api/axios";
 import Alert from "../components/Alert";
 import AppLayout from "../components/AppLayout";
 import PageHeader from "../components/PageHeader";
-import { getError } from "../utils";
+import { getError, isValidEmail, isValidPhone, parseLegacyAvailableTime } from "../utils";
 
 const dayOptions = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
-const empty = { name: "", email: "", phone: "", specialization: "", availableDays: [], availableTime: "", password: "" };
+const empty = {
+  name: "",
+  email: "",
+  phone: "",
+  specialization: "",
+  availableDays: [],
+  availableStartTime: "",
+  availableEndTime: "",
+  password: ""
+};
 
 const DoctorForm = ({ edit = false }) => {
   const [form, setForm] = useState(empty);
@@ -16,7 +25,15 @@ const DoctorForm = ({ edit = false }) => {
   const { id } = useParams();
 
   useEffect(() => {
-    if (edit) api.get(`/admin/doctors/${id}`).then((res) => setForm({ ...res.data, password: "" })).catch((err) => setError(getError(err)));
+    if (edit) {
+      api
+        .get(`/admin/doctors/${id}`)
+        .then((res) => {
+          const legacyTimes = parseLegacyAvailableTime(res.data.availableTime);
+          setForm({ ...res.data, ...legacyTimes, password: "" });
+        })
+        .catch((err) => setError(getError(err)));
+    }
   }, [edit, id]);
 
   const updateDay = (day) => {
@@ -29,8 +46,45 @@ const DoctorForm = ({ edit = false }) => {
   const submit = async (event) => {
     event.preventDefault();
     setError("");
+    if (!form.name.trim()) {
+      setError("Full name is required");
+      return;
+    }
+    if (!isValidEmail(form.email)) {
+      setError("Please enter a valid email address");
+      return;
+    }
+    if (!isValidPhone(form.phone)) {
+      setError("Please enter a valid phone number");
+      return;
+    }
+    if (!form.specialization.trim()) {
+      setError("Specialization is required");
+      return;
+    }
+    if (!form.availableDays.length) {
+      setError("Select at least one available day");
+      return;
+    }
+    if (!form.availableStartTime || !form.availableEndTime) {
+      setError("Available start time and end time are required");
+      return;
+    }
+    if (form.availableEndTime <= form.availableStartTime) {
+      setError("Available end time must be after available start time");
+      return;
+    }
+    if (!edit && form.password.length < 6) {
+      setError("Password must be at least 6 characters");
+      return;
+    }
+    if (edit && form.password && form.password.length < 6) {
+      setError("Password must be at least 6 characters");
+      return;
+    }
     try {
       const payload = { ...form };
+      delete payload.availableTime;
       if (edit && !payload.password) delete payload.password;
       if (edit) await api.put(`/admin/doctors/${id}`, payload);
       else await api.post("/admin/doctors", payload);
@@ -50,7 +104,8 @@ const DoctorForm = ({ edit = false }) => {
           <div><label className="label">Email</label><input className="input" type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></div>
           <div><label className="label">Phone</label><input className="input" required value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} /></div>
           <div><label className="label">Specialization</label><input className="input" required value={form.specialization} onChange={(e) => setForm({ ...form, specialization: e.target.value })} /></div>
-          <div><label className="label">Available time</label><input className="input" required placeholder="09:00 AM - 01:00 PM" value={form.availableTime} onChange={(e) => setForm({ ...form, availableTime: e.target.value })} /></div>
+          <div><label className="label">Available start time</label><input className="input" type="time" required value={form.availableStartTime || ""} onChange={(e) => setForm({ ...form, availableStartTime: e.target.value })} /></div>
+          <div><label className="label">Available end time</label><input className="input" type="time" required value={form.availableEndTime || ""} onChange={(e) => setForm({ ...form, availableEndTime: e.target.value })} /></div>
           <div><label className="label">Password {edit && "(leave blank to keep current)"}</label><input className="input" type="password" required={!edit} minLength={6} value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} /></div>
         </div>
         <div>

@@ -17,7 +17,13 @@ import {
 } from "../controllers/adminController.js";
 import { authorize, protect } from "../middleware/authMiddleware.js";
 import validateRequest from "../middleware/validateRequest.js";
-import { createDoctorRules, createReceptionistRules, doctorRules, receptionistRules } from "./validators.js";
+import {
+  appointmentStatusRules,
+  createDoctorRules,
+  createReceptionistRules,
+  doctorRules,
+  receptionistRules
+} from "./validators.js";
 
 const router = express.Router();
 router.use(protect, authorize("admin"));
@@ -36,7 +42,7 @@ router.put("/receptionists/:id", receptionistRules, validateRequest, updateRecep
 router.delete("/receptionists/:id", deleteReceptionist);
 
 router.get("/appointments", listAppointments);
-router.put("/appointments/:id/status", updateAppointmentStatus);
+router.put("/appointments/:id/status", appointmentStatusRules, validateRequest, updateAppointmentStatus);
 router.delete("/appointments/:id", deleteAppointment);
 
 export default router;

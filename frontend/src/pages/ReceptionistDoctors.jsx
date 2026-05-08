@@ -4,7 +4,7 @@ import Alert from "../components/Alert";
 import AppLayout from "../components/AppLayout";
 import LoadingSpinner from "../components/LoadingSpinner";
 import PageHeader from "../components/PageHeader";
-import { getError } from "../utils";
+import { formatDoctorAvailability, getError } from "../utils";
 
 const ReceptionistDoctors = () => {
   const [items, setItems] = useState(null);
@@ -22,7 +22,7 @@ const ReceptionistDoctors = () => {
               <h2 className="text-lg font-bold text-slate-900">{doctor.name}</h2>
               <p className="font-semibold text-hospital-700">{doctor.specialization}</p>
               <div className="mt-3 space-y-1 text-sm text-slate-600">
-                <p>{doctor.email}</p><p>{doctor.phone}</p><p>{doctor.availableDays?.join(", ")}</p><p>{doctor.availableTime}</p>
+                <p>{doctor.email}</p><p>{doctor.phone}</p><p>{doctor.availableDays?.join(", ")}</p><p>{formatDoctorAvailability(doctor)}</p>
               </div>
             </div>
           ))}

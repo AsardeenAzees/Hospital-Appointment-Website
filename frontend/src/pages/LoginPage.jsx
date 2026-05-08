@@ -3,7 +3,7 @@ import { Navigate, useNavigate } from "react-router-dom";
 import Alert from "../components/Alert";
 import Navbar from "../components/Navbar";
 import { useAuth } from "../context/AuthContext";
-import { getError } from "../utils";
+import { getError, isValidEmail } from "../utils";
 
 const dashboards = {
   admin: "/admin/dashboard",
@@ -23,6 +23,14 @@ const LoginPage = ({ role, title }) => {
   const submit = async (event) => {
     event.preventDefault();
     setError("");
+    if (!isValidEmail(form.email)) {
+      setError("Please enter a valid email address");
+      return;
+    }
+    if (form.password.length < 6) {
+      setError("Password must be at least 6 characters");
+      return;
+    }
     setLoading(true);
     try {
       await login(role, form);

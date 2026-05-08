@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import api from "../api/axios";
 import Alert from "../components/Alert";
 import Navbar from "../components/Navbar";
-import { getError, todayInput } from "../utils";
+import { getError, isValidEmail, isValidPhone, todayInput } from "../utils";
 
 const initial = { patientName: "", patientEmail: "", patientPhone: "", doctor: "", appointmentDate: "", appointmentTime: "", reason: "" };
 
@@ -23,6 +23,38 @@ const BookAppointment = () => {
     event.preventDefault();
     setError("");
     setMessage("");
+    if (!form.patientName.trim()) {
+      setError("Patient name is required");
+      return;
+    }
+    if (!isValidEmail(form.patientEmail)) {
+      setError("Please enter a valid patient email");
+      return;
+    }
+    if (!isValidPhone(form.patientPhone)) {
+      setError("Please enter a valid patient phone number");
+      return;
+    }
+    if (!form.doctor) {
+      setError("Please select a doctor");
+      return;
+    }
+    if (!form.appointmentDate) {
+      setError("Appointment date is required");
+      return;
+    }
+    if (form.appointmentDate < todayInput()) {
+      setError("Appointment date cannot be in the past");
+      return;
+    }
+    if (!form.appointmentTime) {
+      setError("Appointment time is required");
+      return;
+    }
+    if (!form.reason.trim()) {
+      setError("Reason for appointment is required");
+      return;
+    }
     setLoading(true);
     try {
       const { data } = await api.post("/appointments", form);
