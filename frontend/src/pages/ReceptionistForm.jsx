@@ -63,7 +63,7 @@ const ReceptionistForm = ({ edit = false }) => {
           <div><label className="label">Phone</label><input className="input" required value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} /></div>
           <div><label className="label">Password {edit && "(leave blank to keep current)"}</label><input className="input" type="password" required={!edit} minLength={6} value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} /></div>
         </div>
-        <button className="btn-primary">{edit ? "Update Receptionist" : "Add Receptionist"}</button>
+        <button className="btn-primary w-full sm:w-auto">{edit ? "Update Receptionist" : "Add Receptionist"}</button>
       </form>
     </AppLayout>
   );

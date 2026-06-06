@@ -1,7 +1,7 @@
 import Appointment from "../models/Appointment.js";
 import User from "../models/User.js";
 
-const buildReference = () => `ABC-${Date.now().toString().slice(-6)}-${Math.floor(1000 + Math.random() * 9000)}`;
+const buildReference = () => `AK-${Date.now().toString().slice(-6)}-${Math.floor(1000 + Math.random() * 9000)}`;
 
 export const getPublicDoctors = async (req, res) => {
   const doctors = await User.find({ role: "doctor" }).select("-password").sort("name");

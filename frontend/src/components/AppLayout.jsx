@@ -7,9 +7,9 @@ const AppLayout = ({ children }) => {
   return (
     <div className="min-h-screen bg-slate-50">
       <Navbar onMenu={() => setOpen(true)} />
-      <div className="flex">
+      <div className="mx-auto flex max-w-[1600px]">
         <Sidebar open={open} onClose={() => setOpen(false)} />
-        <main className="min-w-0 flex-1 px-4 py-6 lg:px-8">{children}</main>
+        <main className="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">{children}</main>
       </div>
     </div>
   );

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { LockKeyhole } from "lucide-react";
 import { Navigate, useNavigate } from "react-router-dom";
 import Alert from "../components/Alert";
 import Navbar from "../components/Navbar";
@@ -45,11 +46,14 @@ const LoginPage = ({ role, title }) => {
   return (
     <div className="min-h-screen bg-slate-50">
       <Navbar />
-      <main className="mx-auto max-w-md px-4 py-12">
-        <form onSubmit={submit} className="panel space-y-4">
-          <div>
-            <h1 className="text-2xl font-bold text-slate-900">{title}</h1>
-            <p className="mt-1 text-sm text-slate-600">Use your registered ABC Hospital staff account.</p>
+      <main className="mx-auto grid min-h-[calc(100vh-69px)] max-w-5xl items-center px-4 py-10">
+        <form onSubmit={submit} className="panel mx-auto w-full max-w-md space-y-5">
+          <div className="text-center">
+            <span className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-hospital-600 text-white shadow-sm shadow-hospital-600/20">
+              <LockKeyhole size={22} />
+            </span>
+            <h1 className="text-2xl font-extrabold tracking-tight text-slate-950">{title}</h1>
+            <p className="mt-1 text-sm leading-6 text-slate-600">Use your registered AK Hospital staff account.</p>
           </div>
           <Alert type="error" message={error} />
           <div>

@@ -112,13 +112,13 @@ const DoctorForm = ({ edit = false }) => {
           <label className="label">Available days</label>
           <div className="grid gap-2 sm:grid-cols-2 md:grid-cols-4">
             {dayOptions.map((day) => (
-              <label key={day} className="flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm">
-                <input type="checkbox" checked={form.availableDays.includes(day)} onChange={() => updateDay(day)} /> {day}
+              <label key={day} className="flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-white/80 px-3 py-2.5 text-sm font-medium text-slate-700 transition hover:border-hospital-200 hover:bg-hospital-50">
+                <input className="h-4 w-4 rounded border-slate-300 text-hospital-600 focus:ring-hospital-500" type="checkbox" checked={form.availableDays.includes(day)} onChange={() => updateDay(day)} /> {day}
               </label>
             ))}
           </div>
         </div>
-        <button className="btn-primary">{edit ? "Update Doctor" : "Add Doctor"}</button>
+        <button className="btn-primary w-full sm:w-auto">{edit ? "Update Doctor" : "Add Doctor"}</button>
       </form>
     </AppLayout>
   );

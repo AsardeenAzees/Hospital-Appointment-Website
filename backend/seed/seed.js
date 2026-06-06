@@ -12,7 +12,7 @@ await User.deleteMany();
 
 const admin = await User.create({
   name: "System Admin",
-  email: "admin@abchospital.com",
+  email: "admin@akhospital.com",
   phone: "0112223333",
   password: "admin123",
   role: "admin"
@@ -21,7 +21,7 @@ const admin = await User.create({
 const doctors = await User.create([
   {
     name: "Dr. Nimal Perera",
-    email: "nimal@abchospital.com",
+    email: "nimal@akhospital.com",
     phone: "0711111111",
     password: "doctor123",
     role: "doctor",
@@ -32,7 +32,7 @@ const doctors = await User.create([
   },
   {
     name: "Dr. Sarah Fernando",
-    email: "sarah@abchospital.com",
+    email: "sarah@akhospital.com",
     phone: "0722222222",
     password: "doctor123",
     role: "doctor",
@@ -43,7 +43,7 @@ const doctors = await User.create([
   },
   {
     name: "Dr. Kamal Silva",
-    email: "kamal@abchospital.com",
+    email: "kamal@akhospital.com",
     phone: "0733333333",
     password: "doctor123",
     role: "doctor",
@@ -56,7 +56,7 @@ const doctors = await User.create([
 
 await User.create({
   name: "Rashmi Reception",
-  email: "reception@abchospital.com",
+  email: "reception@akhospital.com",
   phone: "0744444444",
   password: "reception123",
   role: "receptionist"
@@ -71,7 +71,7 @@ futureThree.setDate(futureThree.getDate() + 6);
 
 await Appointment.create([
   {
-    referenceNumber: "ABC-SEED-1001",
+    referenceNumber: "AK-SEED-1001",
     patientName: "Ayesha Kumari",
     patientEmail: "ayesha@example.com",
     patientPhone: "0771234567",
@@ -82,7 +82,7 @@ await Appointment.create([
     status: "Scheduled"
   },
   {
-    referenceNumber: "ABC-SEED-1002",
+    referenceNumber: "AK-SEED-1002",
     patientName: "Dinesh Ramanayake",
     patientEmail: "dinesh@example.com",
     patientPhone: "0779876543",
@@ -93,7 +93,7 @@ await Appointment.create([
     status: "Scheduled"
   },
   {
-    referenceNumber: "ABC-SEED-1003",
+    referenceNumber: "AK-SEED-1003",
     patientName: "Mali Wijesinghe",
     patientEmail: "mali@example.com",
     patientPhone: "0765554444",
@@ -106,7 +106,7 @@ await Appointment.create([
 ]);
 
 console.log("Seed data created successfully");
-console.log("Admin: admin@abchospital.com / admin123");
-console.log("Doctor: nimal@abchospital.com / doctor123");
-console.log("Receptionist: reception@abchospital.com / reception123");
+console.log("Admin: admin@akhospital.com / admin123");
+console.log("Doctor: nimal@akhospital.com / doctor123");
+console.log("Receptionist: reception@akhospital.com / reception123");
 await mongoose.connection.close();

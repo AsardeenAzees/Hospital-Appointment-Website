@@ -5,14 +5,14 @@ import { useAuth } from "../context/AuthContext";
 const Navbar = ({ onMenu }) => {
   const { user, logout } = useAuth();
   return (
-    <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-30 border-b border-hospital-100/80 bg-white/85 shadow-sm backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 lg:px-6">
-        <Link to="/" className="flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-hospital-600 text-white">
+        <Link to="/" className="group flex items-center gap-3 rounded-xl focus:outline-none">
+          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-hospital-600 text-white shadow-sm shadow-hospital-600/25 transition duration-200 group-hover:-translate-y-0.5">
             <Stethoscope size={22} />
           </span>
           <span className="leading-tight">
-            <span className="block text-base font-bold text-slate-900">ABC Hospital</span>
+            <span className="block text-base font-bold text-slate-950">AK Hospital</span>
             <span className="block text-xs font-semibold text-hospital-700">Virtual Appointments</span>
           </span>
         </Link>

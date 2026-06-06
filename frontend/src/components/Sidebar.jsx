@@ -38,13 +38,13 @@ const Sidebar = ({ open, onClose }) => {
     <>
       {open && <div className="fixed inset-0 z-30 bg-slate-900/40 lg:hidden" onClick={onClose} />}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 w-72 border-r border-slate-200 bg-white p-4 transition-transform lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 w-72 border-r border-hospital-100 bg-white/95 p-4 shadow-2xl shadow-slate-900/10 backdrop-blur-xl transition-transform duration-300 lg:sticky lg:top-[69px] lg:h-[calc(100vh-69px)] lg:translate-x-0 lg:shadow-none ${
           open ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        <div className="mb-6 flex items-center justify-between">
+        <div className="mb-6 flex items-center justify-between rounded-2xl bg-gradient-to-br from-hospital-50 to-white p-3 ring-1 ring-hospital-100">
           <div className="flex items-center gap-3">
-            <span className="rounded-lg bg-hospital-600 p-2 text-white">
+            <span className="rounded-xl bg-hospital-600 p-2 text-white shadow-sm shadow-hospital-600/20">
               <UserRoundCog size={20} />
             </span>
             <div>
@@ -63,8 +63,10 @@ const Sidebar = ({ open, onClose }) => {
               to={to}
               onClick={onClose}
               className={({ isActive }) =>
-                `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold ${
-                  isActive ? "bg-hospital-50 text-hospital-700" : "text-slate-600 hover:bg-slate-50"
+                `flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold transition duration-200 ${
+                  isActive
+                    ? "bg-hospital-600 text-white shadow-sm shadow-hospital-600/20"
+                    : "text-slate-600 hover:bg-hospital-50 hover:text-hospital-700"
                 }`
               }
             >

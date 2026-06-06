@@ -1,7 +1,7 @@
 {
-  "name": "abc-hospital-virtual-appointment-backend",
+  "name": "ak-hospital-virtual-appointment-backend",
   "version": "1.0.0",
-  "description": "Backend API for ABC Hospital Virtual Appointment System",
+  "description": "Backend API for AK Hospital Virtual Appointment System",
   "main": "server.js",
   "type": "module",
   "scripts": {

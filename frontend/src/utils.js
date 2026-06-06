@@ -6,13 +6,13 @@ export const getError = (error) =>
 
 export const statusClass = (status) => {
   const map = {
-    Scheduled: "bg-emerald-50 text-emerald-700",
-    Pending: "bg-emerald-50 text-emerald-700",
-    Approved: "bg-emerald-50 text-emerald-700",
-    Rejected: "bg-rose-50 text-rose-700",
-    Completed: "bg-sky-50 text-sky-700"
+    Scheduled: "bg-clinic-50 text-clinic-700 ring-1 ring-clinic-100",
+    Pending: "bg-clinic-50 text-clinic-700 ring-1 ring-clinic-100",
+    Approved: "bg-clinic-50 text-clinic-700 ring-1 ring-clinic-100",
+    Rejected: "bg-rose-50 text-rose-700 ring-1 ring-rose-100",
+    Completed: "bg-sky-50 text-sky-700 ring-1 ring-sky-100"
   };
-  return map[status] || "bg-slate-100 text-slate-700";
+  return map[status] || "bg-slate-100 text-slate-700 ring-1 ring-slate-200";
 };
 
 export const statusLabel = (status) => {

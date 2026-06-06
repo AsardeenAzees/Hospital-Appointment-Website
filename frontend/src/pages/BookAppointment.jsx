@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { CalendarDays } from "lucide-react";
 import api from "../api/axios";
 import Alert from "../components/Alert";
 import Navbar from "../components/Navbar";
@@ -70,11 +71,17 @@ const BookAppointment = () => {
   return (
     <div className="min-h-screen bg-slate-50">
       <Navbar />
-      <main className="mx-auto max-w-4xl px-4 py-8">
+      <main className="mx-auto max-w-5xl px-4 py-8">
         <form onSubmit={submit} className="panel space-y-5">
-          <div>
-            <h1 className="text-3xl font-bold text-slate-900">Book Appointment</h1>
-            <p className="mt-1 text-sm text-slate-600">Submit your details and receive a reference number.</p>
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-hospital-600 text-white shadow-sm shadow-hospital-600/20">
+              <CalendarDays size={24} />
+            </span>
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wide text-hospital-700">Patient request</p>
+              <h1 className="text-3xl font-extrabold tracking-tight text-slate-950">Book Appointment</h1>
+              <p className="mt-1 text-sm leading-6 text-slate-600">Submit your details and receive a reference number.</p>
+            </div>
           </div>
           <Alert type="success" message={message} />
           <Alert type="error" message={error} />
@@ -93,7 +100,7 @@ const BookAppointment = () => {
             <div><label className="label">Appointment time</label><input className="input" type="time" required value={form.appointmentTime} onChange={(e) => update("appointmentTime", e.target.value)} /></div>
           </div>
           <div><label className="label">Reason for appointment</label><textarea className="input min-h-28" required value={form.reason} onChange={(e) => update("reason", e.target.value)} /></div>
-          <button className="btn-primary" disabled={loading}>{loading ? "Booking..." : "Book Appointment"}</button>
+          <button className="btn-primary w-full sm:w-auto" disabled={loading}>{loading ? "Booking..." : "Book Appointment"}</button>
         </form>
       </main>
     </div>

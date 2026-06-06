@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ClipboardList } from "lucide-react";
 import api from "../api/axios";
 import Alert from "../components/Alert";
 import Navbar from "../components/Navbar";
@@ -30,15 +31,28 @@ const AppointmentStatus = () => {
       <Navbar />
       <main className="mx-auto max-w-5xl px-4 py-8">
         <form onSubmit={search} className="panel mb-6">
-          <h1 className="text-3xl font-bold text-slate-900">Patient Appointment Status</h1>
-          <p className="mt-1 text-sm text-slate-600">Search using your phone number or appointment reference number.</p>
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-hospital-600 text-white shadow-sm shadow-hospital-600/20">
+              <ClipboardList size={24} />
+            </span>
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wide text-hospital-700">Patient lookup</p>
+              <h1 className="text-3xl font-extrabold tracking-tight text-slate-950">Patient Appointment Status</h1>
+              <p className="mt-1 text-sm leading-6 text-slate-600">Search using your phone number or appointment reference number.</p>
+            </div>
+          </div>
           <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-            <input className="input" required value={term} onChange={(e) => setTerm(e.target.value)} placeholder="ABC-123456-7890 or phone number" />
+            <input className="input" required value={term} onChange={(e) => setTerm(e.target.value)} placeholder="AK-123456-7890 or phone number" />
             <button className="btn-primary">Search</button>
           </div>
         </form>
         <Alert type="error" message={error} />
         <div className="mt-4 grid gap-4">
+          {!items.length && !error && (
+            <div className="panel text-sm leading-6 text-slate-600">
+              Enter a phone number or appointment reference number to view matching appointment records.
+            </div>
+          )}
           {items.map((item) => (
             <div className="panel" key={item._id}>
               <div className="flex flex-col justify-between gap-3 sm:flex-row">
