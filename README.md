@@ -94,6 +94,12 @@ Frontend URL:
 http://localhost:5173
 ```
 
+Hosted demo (production):
+
+```text
+https://hospital-appointment-website.vercel.app/
+```
+
 Backend API URL:
 
 ```text
