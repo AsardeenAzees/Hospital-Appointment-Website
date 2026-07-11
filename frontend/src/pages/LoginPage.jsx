@@ -47,7 +47,7 @@ const LoginPage = ({ role, title }) => {
     <div className="min-h-screen bg-slate-50">
       <Navbar />
       <main className="mx-auto grid min-h-[calc(100vh-69px)] max-w-5xl items-center px-4 py-10">
-        <form onSubmit={submit} className="panel mx-auto w-full max-w-md space-y-5">
+        <form data-testid={`${role}-login-form`} onSubmit={submit} className="panel mx-auto w-full max-w-md space-y-5">
           <div className="text-center">
             <span className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-hospital-600 text-white shadow-sm shadow-hospital-600/20">
               <LockKeyhole size={22} />
@@ -58,13 +58,13 @@ const LoginPage = ({ role, title }) => {
           <Alert type="error" message={error} />
           <div>
             <label className="label">Email</label>
-            <input className="input" type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
+            <input data-testid="login-email" className="input" type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
           </div>
           <div>
             <label className="label">Password</label>
-            <input className="input" type="password" required minLength={6} value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} />
+            <input data-testid="login-password" className="input" type="password" required minLength={6} value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} />
           </div>
-          <button className="btn-primary w-full" disabled={loading}>
+          <button data-testid="login-submit" className="btn-primary w-full" disabled={loading}>
             {loading ? "Signing in..." : "Login"}
           </button>
         </form>

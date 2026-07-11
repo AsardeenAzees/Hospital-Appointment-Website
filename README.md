@@ -163,6 +163,100 @@ email: reception@akhospital.com
 password: reception123
 ```
 
+## QA Automation & Testing
+
+This repository includes a QA/AQA portfolio layer with Playwright E2E tests, Playwright API tests, manual QA documentation, and GitHub Actions CI.
+
+### What is tested
+
+- Home page and main public page smoke coverage
+- Patient appointment booking with valid data
+- Booking validation for required and invalid fields
+- Appointment status search by reference number and phone number
+- Admin, doctor, and receptionist login with seeded credentials
+- Protected route redirects for unauthenticated visitors
+- Public doctors API
+- Appointment creation API
+- Appointment status API
+- Admin login API
+- Invalid login and invalid appointment request validation
+
+### Tools used
+
+- Playwright for browser E2E automation
+- Playwright request testing for API/Postman-style checks
+- GitHub Actions for CI
+- MongoDB test database seeded with `backend/seed/seed.js`
+
+### Run tests locally
+
+Install dependencies once:
+
+```bash
+npm install
+cd backend && npm install
+cd ../frontend && npm install
+cd ..
+```
+
+Start MongoDB locally, then run all Playwright tests from the project root:
+
+```bash
+npm run test:e2e
+```
+
+Run only API tests:
+
+```bash
+npm run test:api
+```
+
+Open Playwright UI mode:
+
+```bash
+npm run test:e2e:ui
+```
+
+The test runner reseeds an isolated MongoDB database named `ak_hospital_virtual_test` before execution. Playwright starts the backend at `http://127.0.0.1:5100` and the frontend at `http://127.0.0.1:5174`, so the automation does not interfere with the normal local dev ports.
+
+### GitHub Actions CI
+
+The workflow is located at `.github/workflows/playwright.yml`. It runs on pushes and pull requests to `main`.
+
+CI performs these steps:
+
+- Installs root, backend, and frontend dependencies
+- Starts a MongoDB service container
+- Installs the Chromium Playwright browser
+- Seeds the test database through Playwright global setup
+- Starts local backend and frontend services through Playwright
+- Runs E2E and API tests
+- Uploads the Playwright HTML report as an artifact
+
+CI uses safe test-only environment values and does not depend on production Vercel or Render URLs.
+
+### Test credentials
+
+Use the seeded users for manual and automated testing:
+
+```text
+Admin: admin@akhospital.com / admin123
+Doctor: nimal@akhospital.com / doctor123
+Receptionist: reception@akhospital.com / reception123
+```
+
+### QA documentation
+
+Manual QA and portfolio documents are available in the `docs/` folder:
+
+- `docs/test-plan.md`
+- `docs/test-cases.md`
+- `docs/bug-report-samples.md`
+- `docs/regression-checklist.md`
+- `docs/qa-summary.md`
+
+After a local or CI run, the Playwright HTML report is generated in `playwright-report/`.
+
 ## Free Deployment Guide: Render Backend and Vercel Frontend
 
 This project is ready to deploy as a monorepo:

@@ -1,0 +1,19 @@
+{
+  "name": "hospital-appointment-website",
+  "version": "1.0.0",
+  "description": "AK Hospital Virtual Appointment System is a complete MERN stack web application for managing virtual hospital appointments. Patients can book appointments and check their status, doctors can view and complete their own appointments, receptionists can search appointment records and view doctors, and admins can manage staff and appointment approvals.",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "npm run test:e2e",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "test:api": "playwright test tests/api"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.61.1"
+  }
+}

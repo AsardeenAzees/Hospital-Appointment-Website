@@ -5,7 +5,7 @@ const Alert = ({ type = "info", message }) => {
     success: "border-clinic-200 bg-clinic-50 text-clinic-700",
     error: "border-rose-200 bg-rose-50 text-rose-800"
   };
-  return <div className={`rounded-2xl border px-4 py-3 text-sm font-medium shadow-sm ${styles[type]}`}>{message}</div>;
+  return <div data-testid={`alert-${type}`} className={`rounded-2xl border px-4 py-3 text-sm font-medium shadow-sm ${styles[type]}`}>{message}</div>;
 };
 
 export default Alert;

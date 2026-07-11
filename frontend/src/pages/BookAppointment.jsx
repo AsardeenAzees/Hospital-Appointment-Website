@@ -72,7 +72,7 @@ const BookAppointment = () => {
     <div className="min-h-screen bg-slate-50">
       <Navbar />
       <main className="mx-auto max-w-5xl px-4 py-8">
-        <form onSubmit={submit} className="panel space-y-5">
+        <form data-testid="appointment-form" onSubmit={submit} className="panel space-y-5">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
             <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-hospital-600 text-white shadow-sm shadow-hospital-600/20">
               <CalendarDays size={24} />
@@ -86,21 +86,21 @@ const BookAppointment = () => {
           <Alert type="success" message={message} />
           <Alert type="error" message={error} />
           <div className="grid gap-4 md:grid-cols-2">
-            <div><label className="label">Patient name</label><input className="input" required value={form.patientName} onChange={(e) => update("patientName", e.target.value)} /></div>
-            <div><label className="label">Patient email</label><input className="input" type="email" required value={form.patientEmail} onChange={(e) => update("patientEmail", e.target.value)} /></div>
-            <div><label className="label">Patient phone</label><input className="input" required value={form.patientPhone} onChange={(e) => update("patientPhone", e.target.value)} /></div>
+            <div><label className="label">Patient name</label><input data-testid="patient-name" className="input" required value={form.patientName} onChange={(e) => update("patientName", e.target.value)} /></div>
+            <div><label className="label">Patient email</label><input data-testid="patient-email" className="input" type="email" required value={form.patientEmail} onChange={(e) => update("patientEmail", e.target.value)} /></div>
+            <div><label className="label">Patient phone</label><input data-testid="patient-phone" className="input" required value={form.patientPhone} onChange={(e) => update("patientPhone", e.target.value)} /></div>
             <div>
               <label className="label">Select doctor</label>
-              <select className="input" required value={form.doctor} onChange={(e) => update("doctor", e.target.value)}>
+              <select data-testid="appointment-doctor" className="input" required value={form.doctor} onChange={(e) => update("doctor", e.target.value)}>
                 <option value="">Choose a doctor</option>
                 {doctors.map((doctor) => <option key={doctor._id} value={doctor._id}>{doctor.name} - {doctor.specialization}</option>)}
               </select>
             </div>
-            <div><label className="label">Appointment date</label><input className="input" type="date" min={todayInput()} required value={form.appointmentDate} onChange={(e) => update("appointmentDate", e.target.value)} /></div>
-            <div><label className="label">Appointment time</label><input className="input" type="time" required value={form.appointmentTime} onChange={(e) => update("appointmentTime", e.target.value)} /></div>
+            <div><label className="label">Appointment date</label><input data-testid="appointment-date" className="input" type="date" min={todayInput()} required value={form.appointmentDate} onChange={(e) => update("appointmentDate", e.target.value)} /></div>
+            <div><label className="label">Appointment time</label><input data-testid="appointment-time" className="input" type="time" required value={form.appointmentTime} onChange={(e) => update("appointmentTime", e.target.value)} /></div>
           </div>
-          <div><label className="label">Reason for appointment</label><textarea className="input min-h-28" required value={form.reason} onChange={(e) => update("reason", e.target.value)} /></div>
-          <button className="btn-primary w-full sm:w-auto" disabled={loading}>{loading ? "Booking..." : "Book Appointment"}</button>
+          <div><label className="label">Reason for appointment</label><textarea data-testid="appointment-reason" className="input min-h-28" required value={form.reason} onChange={(e) => update("reason", e.target.value)} /></div>
+          <button data-testid="book-appointment-submit" className="btn-primary w-full sm:w-auto" disabled={loading}>{loading ? "Booking..." : "Book Appointment"}</button>
         </form>
       </main>
     </div>

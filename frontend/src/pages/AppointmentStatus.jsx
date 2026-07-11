@@ -30,7 +30,7 @@ const AppointmentStatus = () => {
     <div className="min-h-screen bg-slate-50">
       <Navbar />
       <main className="mx-auto max-w-5xl px-4 py-8">
-        <form onSubmit={search} className="panel mb-6">
+        <form data-testid="appointment-status-form" onSubmit={search} className="panel mb-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
             <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-hospital-600 text-white shadow-sm shadow-hospital-600/20">
               <ClipboardList size={24} />
@@ -42,8 +42,8 @@ const AppointmentStatus = () => {
             </div>
           </div>
           <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-            <input className="input" required value={term} onChange={(e) => setTerm(e.target.value)} placeholder="AK-123456-7890 or phone number" />
-            <button className="btn-primary">Search</button>
+            <input data-testid="appointment-status-search" className="input" required value={term} onChange={(e) => setTerm(e.target.value)} placeholder="AK-123456-7890 or phone number" />
+            <button data-testid="appointment-status-submit" className="btn-primary">Search</button>
           </div>
         </form>
         <Alert type="error" message={error} />
@@ -54,7 +54,7 @@ const AppointmentStatus = () => {
             </div>
           )}
           {items.map((item) => (
-            <div className="panel" key={item._id}>
+            <div data-testid="appointment-status-result" className="panel" key={item._id}>
               <div className="flex flex-col justify-between gap-3 sm:flex-row">
                 <div>
                   <p className="text-sm font-semibold text-slate-500">{item.referenceNumber}</p>
